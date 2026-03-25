@@ -5,8 +5,12 @@ pre-commit:
       glob: "*.{ts,svelte,js}"
       run: bunx eslint {staged_files}
     format-check:
-      glob: "*.{ts,svelte,js,json,css,html}"
+      glob: "*.{ts,svelte,js,json,css,html,md}"
       run: bunx prettier --check {staged_files}
+
+pre-push:
+  parallel: true
+  commands:
     typecheck:
       run: bun run typecheck
     build:
