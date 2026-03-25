@@ -1,0 +1,6 @@
+{
+  "name": "tawo-one",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {}
+}

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Supabase
+.supabase/
+
+# Build outputs
+dist/
+.svelte-kit/
+build/
+
+# Bun
+bun.lockb
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
