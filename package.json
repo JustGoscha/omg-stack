@@ -2,5 +2,7 @@
   "name": "tawo-one",
   "private": true,
   "workspaces": ["apps/*", "packages/*"],
-  "scripts": {}
+  "scripts": {
+    "db:types": "supabase gen types typescript --local > packages/shared/src/database.types.ts"
+  }
 }
