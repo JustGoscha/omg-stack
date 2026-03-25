@@ -14,7 +14,7 @@ dist/
 .svelte-kit/
 build/
 
-# Bun
+# Bun (binary lockfile, text lockfile is committed)
 bun.lockb
 
 # OS
