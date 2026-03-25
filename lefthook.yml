@@ -1,0 +1,13 @@
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      glob: "*.{ts,svelte,js}"
+      run: bunx eslint {staged_files}
+    format-check:
+      glob: "*.{ts,svelte,js,json,css,html}"
+      run: bunx prettier --check {staged_files}
+    typecheck:
+      run: bun run typecheck
+    build:
+      run: bun run build

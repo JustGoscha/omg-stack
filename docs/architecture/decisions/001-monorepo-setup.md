@@ -6,6 +6,7 @@
 ## Context
 
 We need a project structure that supports:
+
 - A primary web application (SvelteKit on Vercel)
 - Shared TypeScript types and models across multiple consumers
 - A Supabase data layer accessible to core apps, external Lovable apps, and autonomous agents
@@ -26,11 +27,11 @@ We need a project structure that supports:
 
 The Supabase instance is designed for multi-consumer access:
 
-| Consumer | Access Method | Auth |
-|----------|-------------|------|
-| Core apps (this repo) | `@supabase/supabase-js` + shared types from `@tawo/shared` | anon key + RLS |
-| Lovable apps (external) | Supabase REST API | anon key + RLS |
-| Agents | `@supabase/supabase-js` | service_role key (scoped via RLS) |
+| Consumer                | Access Method                                              | Auth                              |
+| ----------------------- | ---------------------------------------------------------- | --------------------------------- |
+| Core apps (this repo)   | `@supabase/supabase-js` + shared types from `@tawo/shared` | anon key + RLS                    |
+| Lovable apps (external) | Supabase REST API                                          | anon key + RLS                    |
+| Agents                  | `@supabase/supabase-js`                                    | service_role key (scoped via RLS) |
 
 ### Shared Types
 

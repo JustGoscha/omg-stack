@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.svelte-kit/
+.turbo/
+build/
+bun.lock
+packages/shared/src/database.types.ts
