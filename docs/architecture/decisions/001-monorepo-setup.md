@@ -27,15 +27,15 @@ We need a project structure that supports:
 
 The Supabase instance is designed for multi-consumer access:
 
-| Consumer                | Access Method                                              | Auth                              |
-| ----------------------- | ---------------------------------------------------------- | --------------------------------- |
-| Core apps (this repo)   | `@supabase/supabase-js` + shared types from `@tawo/shared` | anon key + RLS                    |
-| Lovable apps (external) | Supabase REST API                                          | anon key + RLS                    |
-| Agents                  | `@supabase/supabase-js`                                    | service_role key (scoped via RLS) |
+| Consumer                | Access Method                                                   | Auth                              |
+| ----------------------- | --------------------------------------------------------------- | --------------------------------- |
+| Core apps (this repo)   | `@supabase/supabase-js` + shared types from `@omg-stack/shared` | anon key + RLS                    |
+| Lovable apps (external) | Supabase REST API                                               | anon key + RLS                    |
+| Agents                  | `@supabase/supabase-js`                                         | service_role key (scoped via RLS) |
 
 ### Shared Types
 
-- `@tawo/shared` package contains TypeScript types generated from the Supabase schema
+- `@omg-stack/shared` package contains TypeScript types generated from the Supabase schema
 - Types are generated via `supabase gen types typescript` and committed to the repo
 - All consumers import from this single source of truth
 

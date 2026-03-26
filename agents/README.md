@@ -25,7 +25,7 @@ Agents connect to Supabase using a `service_role` key. Access is scoped via RLS 
 TypeScript agents can import shared types:
 
 ```ts
-import type { Database } from "@tawo/shared";
+import type { Database } from "@omg-stack/shared";
 ```
 
 ## Orchestration

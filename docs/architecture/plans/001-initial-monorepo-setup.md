@@ -5,18 +5,18 @@
 
 ## Context
 
-Setting up a greenfield TypeScript monorepo for "tawo-one". The project will host a SvelteKit web app (Vercel), a Supabase data layer, shared packages, and eventually agents and mobile apps. The Supabase data layer is designed to be accessible not just to core apps but also to external Lovable apps and agents. Architecture decisions will be documented in-repo.
+Setting up a greenfield TypeScript monorepo for "omg-stack". The project will host a SvelteKit web app (Vercel), a Supabase data layer, shared packages, and eventually agents and mobile apps. The Supabase data layer is designed to be accessible not just to core apps but also to external Lovable apps and agents. Architecture decisions will be documented in-repo.
 
 **Key choices**: Bun (package manager + runtime), SvelteKit (frontend), Supabase (data layer), Vercel (deployment).
 
-**GitHub**: `TAWO-GmbH/tawo-one`
+**GitHub**: `justgoscha/omg-stack`
 
 ---
 
 ## Directory Structure (target)
 
 ```
-tawo-one/
+omg-stack/
 ├── apps/
 │   └── web/                  # SvelteKit app (Vercel)
 ├── packages/
@@ -44,7 +44,7 @@ tawo-one/
 - `.gitignore` (node_modules, .env\*, .supabase, dist, .svelte-kit, bun.lockb)
 - Root `package.json` with bun workspaces: `["apps/*", "packages/*"]`
 - Root `tsconfig.json` (base config, strict, ES2022+)
-- Set remote: `git remote add origin git@github.com:TAWO-GmbH/tawo-one.git`
+- Set remote: `git remote add origin git@github.com:justgoscha/omg-stack.git`
 
 ### Commit 2: Architecture docs structure + initial plan + first ADR
 
@@ -61,7 +61,7 @@ tawo-one/
 
 ### Commit 4: Shared types package
 
-- `packages/shared/package.json` — `@tawo/shared`, TypeScript-only package
+- `packages/shared/package.json` — `@omg-stack/shared`, TypeScript-only package
 - `packages/shared/tsconfig.json` — extends root config
 - `packages/shared/src/index.ts` — barrel export
 - `packages/shared/src/database.types.ts` — placeholder for Supabase-generated types
@@ -69,7 +69,7 @@ tawo-one/
 ### Commit 5: SvelteKit web app scaffold
 
 - `bun create svelte@latest apps/web` (skeleton project, TypeScript)
-- Wire up dependency on `@tawo/shared` in `apps/web/package.json`
+- Wire up dependency on `@omg-stack/shared` in `apps/web/package.json`
 - Verify `bun install` resolves workspaces
 - Verify `bun run --filter web dev` starts the dev server
 
@@ -83,7 +83,7 @@ tawo-one/
 
 The Supabase instance will be accessible via:
 
-- **Core apps** (this repo): Direct Supabase client via `@supabase/supabase-js`, shared types from `@tawo/shared`
+- **Core apps** (this repo): Direct Supabase client via `@supabase/supabase-js`, shared types from `@omg-stack/shared`
 - **Lovable apps** (external): Supabase REST API + published/shared type definitions
 - **Agents**: Supabase client with service_role key (scoped permissions via RLS)
 
@@ -98,5 +98,5 @@ After all commits:
 1. `bun install` — resolves all workspaces
 2. `cd apps/web && bun run dev` — SvelteKit dev server starts
 3. `cd apps/web && bun run build` — production build succeeds
-4. Workspace cross-references work (`@tawo/shared` importable from web app)
+4. Workspace cross-references work (`@omg-stack/shared` importable from web app)
 5. `supabase init` / config validates (if Supabase CLI installed)

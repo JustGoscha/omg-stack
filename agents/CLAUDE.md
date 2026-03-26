@@ -12,7 +12,7 @@ Each agent lives in its own subdirectory with its own Dockerfile. Agents are con
 - Each agent gets its own directory: `agents/<agent-name>/`
 - Each agent must have a `Dockerfile`
 - Agents access Supabase via `service_role` key with RLS policies scoping their access
-- TypeScript agents can depend on `@tawo/shared` for shared types
+- TypeScript agents can depend on `@omg-stack/shared` for shared types
 - Keep agents self-contained — all dependencies declared in their own package.json or requirements file
 
 ## Orchestration

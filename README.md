@@ -1,6 +1,6 @@
-# tawo-one
+# omg-stack
 
-Monorepo for TAWO platform.
+Monorepo for OMG Stack.
 
 ## Stack
 
@@ -13,7 +13,7 @@ Monorepo for TAWO platform.
 
 ```
 apps/web/          SvelteKit web app
-packages/shared/   Shared TypeScript types and models (@tawo/shared)
+packages/shared/   Shared TypeScript types and models (@omg-stack/shared)
 supabase/          Supabase config, migrations, seed data
 docs/architecture/ ADRs and plans
 ```

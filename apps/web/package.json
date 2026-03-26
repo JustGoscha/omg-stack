@@ -15,8 +15,8 @@
     "test:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@tawo/shared": "workspace:*",
-    "@tawo/ui": "workspace:*"
+    "@omg-stack/shared": "workspace:*",
+    "@omg-stack/ui": "workspace:*"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
