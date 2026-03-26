@@ -18,3 +18,7 @@ All migrations must be **non-breaking**. The database must work with both the ol
 - Change a column type in place (ALTER COLUMN ... TYPE)
 - Add a NOT NULL constraint without a default to an existing column
 - Drop a table that any running service still queries
+
+## Local development
+
+Always develop against a local Supabase instance (`supabase start`). Seed data should be maintained in `seed.sql` so any developer can get a working local environment with `supabase db reset`.
